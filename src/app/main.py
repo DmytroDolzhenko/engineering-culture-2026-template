@@ -22,6 +22,7 @@ def health() -> dict[str, str]:
 def list_items(
     q: str | None = None,
     status: ItemStatus | None = None,
+    sort: str = "created_at",
 ) -> list[Item]:
     items = storage.list_all()
 
@@ -32,7 +33,12 @@ def list_items(
     if status is not None:
         items = [item for item in items if item.status == status]
 
-    return items
+    newest_first = sort.startswith("-")
+    field = sort.lstrip("-")
+    if field != "created_at":
+        raise HTTPException(status_code=422, detail="Сортувати можна лише за created_at")
+
+    return sorted(items, key=lambda item: item.created_at, reverse=newest_first)
 
 @app.delete("/items/{item_id}", status_code=204)
 def delete_item(item_id: int) -> Response:
