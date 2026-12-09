@@ -1,6 +1,6 @@
 """HTTP-шар сервісу: чотири ендпойнти і нічого зайвого."""
 
-from fastapi import FastAPI, HTTPException, Response
+from fastapi import FastAPI, HTTPException
 
 from app import __version__
 from app.config import settings
@@ -40,12 +40,6 @@ def list_items(
 
     return sorted(items, key=lambda item: item.created_at, reverse=newest_first)
 
-@app.delete("/items/{item_id}", status_code=204)
-def delete_item(item_id: int) -> Response:
-    deleted = storage.delete(item_id)
-    if not deleted:
-        raise HTTPException(status_code=404, detail="Запис не знайдено")
-    return Response(status_code=204)
 
 @app.post("/items", response_model=Item, status_code=201)
 def create_item(payload: ItemCreate) -> Item:
