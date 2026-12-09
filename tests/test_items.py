@@ -15,3 +15,26 @@ def test_created_item_is_readable_back():
 
     assert client.get("/items").json() != []
     assert client.get(f"/items/{item_id}").json()["title"] == "Перший запис"
+
+def test_items_search_matches_title_without_case_sensitivity():
+    storage.clear()
+
+    client.post("/items", json={"title": "Червоний рюкзак"})
+    client.post("/items", json={"title": "Синя парасоля"})
+
+    response = client.get("/items", params={"q": "РЮКЗАК"})
+
+    assert response.status_code == 200
+    assert [item["title"] for item in response.json()] == ["Червоний рюкзак"]
+
+
+def test_items_search_with_empty_query_returns_all_items():
+    storage.clear()
+
+    client.post("/items", json={"title": "Червоний рюкзак"})
+    client.post("/items", json={"title": "Синя парасоля"})
+
+    response = client.get("/items", params={"q": ""})
+
+    assert response.status_code == 200
+    assert len(response.json()) == 2
