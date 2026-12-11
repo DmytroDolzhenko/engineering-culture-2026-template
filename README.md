@@ -1,3 +1,6 @@
+# Бейдж репозиторію
+[![CI](https://github.com/DmytroDolzhenko/engineering-culture-2026-template/actions/workflows/ci.yml/badge.svg)](https://github.com/DmytroDolzhenko/engineering-culture-2026-template/actions/workflows/ci.yml)
+
 # Бюро знахідок
 
 Бюро знахідок — веб-сервіс для людей, які знайшли річ або шукають свою загублену річ. Він дає змогу створити запис про знайдену річ із назвою, описом і статусом та переглянути список записів або один запис за його номером. Окремий ендпойнт перевіряє, чи сервіс доступний.
