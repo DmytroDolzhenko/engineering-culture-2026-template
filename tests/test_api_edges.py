@@ -13,7 +13,6 @@ def test_get_missing_item_returns_404():
 
     assert response.status_code == 404
     assert response.json()["detail"] == "Запис не знайдено"
-    assert 1 == 2  # тимчасово перевіряємо, що CI ловить помилку
 
 
 def test_create_item_with_empty_title_returns_422():
