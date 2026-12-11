@@ -13,16 +13,23 @@ name: CI
 on:
   push:
     branches: [main]
+  pull_request:
 
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
+      - name: Забрати код
+        uses: actions/checkout@v7
+
       - name: Поставити Python
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
+
+      - name: Поставити залежності
+        run: make install
 
       - name: Лінтер
         run: make lint
@@ -39,8 +46,10 @@ jobs:
           python-version: "3.12"
           cache: pip
 
+      - name: Поставити залежності
+        run: make install
+
       - name: Тести
-        continue-on-error: true
         run: make test
 
   build:
