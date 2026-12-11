@@ -16,6 +16,7 @@ def test_created_item_is_readable_back():
     assert client.get("/items").json() != []
     assert client.get(f"/items/{item_id}").json()["title"] == "Перший запис"
 
+
 def test_items_search_matches_title_without_case_sensitivity():
     storage.clear()
 
