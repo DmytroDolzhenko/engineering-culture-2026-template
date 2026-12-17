@@ -107,5 +107,5 @@ GitHub Actions запускає лінтер і тести, але не збир
 Запустити сервіс однією командою з готового образу в GHCR:
 
 ```bash
-docker run --rm -p 8000:8000 ghcr.io/DmytroDolzhenko/engineering-culture-2026-template:v0.1.0
+docker run --rm -p 8000:8000 ghcr.io/dmytrodolzhenko/engineering-culture-2026-template:v0.1.0
 ```
