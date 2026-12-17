@@ -39,3 +39,12 @@ def test_items_search_with_empty_query_returns_all_items():
 
     assert response.status_code == 200
     assert len(response.json()) == 2
+
+
+def test_create_item_rejects_too_long_description():
+    response = client.post(
+        "/items",
+        json={"title": "Запис", "description": "x" * 2001},
+    )
+
+    assert response.status_code == 422
