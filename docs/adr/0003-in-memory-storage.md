@@ -2,6 +2,8 @@
 
 ## Статус
 
+https://github.com/DmytroDolzhenko/engineering-culture-2026-template/pull/40
+
 Accepted.
 
 ## Контекст
