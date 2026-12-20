@@ -23,8 +23,6 @@ curl -i http://127.0.0.1:8000/items
 
 ## Де логи
 
-## Де логи
-
 Під час локального запуску JSON-логи виводяться в термінал,
 у якому працює `make run`.
 
@@ -68,3 +66,22 @@ docker logs --tail 100 CONTAINER_ID
 ```bash
 docker pull ghcr.io/dmytrodolzhenko/engineering-culture-2026-template:v0.1.0
 ```
+
+## Сервіс віддає 500
+
+Як перевірити, скільки відповідей `500` і коли вони почалися:
+
+```bash
+grep -c '"status": 500' incident.log
+grep '"status": 500' incident.log | head -1
+```
+
+Що зробити першим (перевірити живість і відкотити проблемний коміт окремою гілкою та PR):
+
+```bash
+python3 tools/healthcheck.py [http://127.0.0.1:8000](http://127.0.0.1:8000)
+git log --oneline -5 main
+git revert --no-edit <хеш_коміту>
+```
+
+Після злиття відновлення оновіть `main`, перезапустіть `make run` (без перенаправлення в `incident.log`, щоб зберегти лог для постмортему) і переконайтесь, що `python3 tools/load.py --seconds 120` не повертає `500`.
